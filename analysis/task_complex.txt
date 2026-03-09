@@ -1,0 +1,9 @@
+# Task prompt (complex)
+
+You are the lead engineer preparing a migration and launch plan for a multi-tenant SaaS. Write a structured response with:
+- A 3-phase plan (discovery, migration, stabilization) with owners and timelines.
+- A risk register with impact/likelihood, mitigation, and rollback triggers.
+- A QA strategy including load testing, data validation, and monitoring SLOs.
+- A communication plan for internal teams and customers.
+- Success metrics and a go/no-go checklist.
+Keep it concise but specific.

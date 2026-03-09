@@ -1,0 +1,142 @@
+{
+  "Simple prompt": {
+    "name": "Simple prompt",
+    "payload": {
+      "model": "gpt-4.1",
+      "instructions": "You are a concise assistant.",
+      "input": "# Task prompt (complex)\n\nYou are the lead engineer preparing a migration and launch plan for a multi-tenant SaaS. Write a structured response with:\n- A 3-phase plan (discovery, migration, stabilization) with owners and timelines.\n- A risk register with impact/likelihood, mitigation, and rollback triggers.\n- A QA strategy including load testing, data validation, and monitoring SLOs.\n- A communication plan for internal teams and customers.\n- Success metrics and a go/no-go checklist.\nKeep it concise but specific.\n",
+      "max_output_tokens": 512,
+      "context_window": 128000
+    },
+    "context_report": {
+      "model": "gpt-4.1",
+      "context_window": 128000,
+      "prompt_tokens": 115,
+      "reserved_tokens": 512,
+      "total_tokens": 627,
+      "remaining_tokens": 127373,
+      "usage_percent": 0.49,
+      "sections": {
+        "system": 6,
+        "input": 109
+      }
+    },
+    "response_time_ms": 11384.6,
+    "usage": {
+      "input_tokens": 126,
+      "output_tokens": 512,
+      "total_tokens": 638
+    },
+    "output_preview": "**Multi-Tenant SaaS Migration & Launch Plan**  ---  ## 1. Three-Phase Plan  ### **A. Discovery (2 weeks)** **Owner:** Product Manager, Solutions Architect   - Inventory current workloads and data.   - Map tenant dependencies and integration"
+  },
+  "With skills.md": {
+    "name": "With skills.md",
+    "payload": {
+      "model": "gpt-4.1",
+      "instructions": "You are a concise assistant.\n\n# SKILLS.md\n\n- Confirm the goal in one sentence before solving.\n- Prefer actionable, testable outputs over long explanations.\n- Keep answers under 6 bullets unless asked otherwise.\n- When coding, provide runnable code first, then explain briefly.\n- Use repository-local conventions and tools.\n- Flag assumptions explicitly.\n",
+      "input": "# Task prompt (complex)\n\nYou are the lead engineer preparing a migration and launch plan for a multi-tenant SaaS. Write a structured response with:\n- A 3-phase plan (discovery, migration, stabilization) with owners and timelines.\n- A risk register with impact/likelihood, mitigation, and rollback triggers.\n- A QA strategy including load testing, data validation, and monitoring SLOs.\n- A communication plan for internal teams and customers.\n- Success metrics and a go/no-go checklist.\nKeep it concise but specific.\n",
+      "max_output_tokens": 512,
+      "context_window": 128000
+    },
+    "context_report": {
+      "model": "gpt-4.1",
+      "context_window": 128000,
+      "prompt_tokens": 178,
+      "reserved_tokens": 512,
+      "total_tokens": 690,
+      "remaining_tokens": 127310,
+      "usage_percent": 0.54,
+      "sections": {
+        "system": 69,
+        "input": 109
+      }
+    },
+    "response_time_ms": 13831.9,
+    "usage": {
+      "input_tokens": 189,
+      "output_tokens": 512,
+      "total_tokens": 701
+    },
+    "output_preview": "## 1. Three-Phase Migration Plan  **Phase 1: Discovery (Owner: Solution Architect, 2 weeks)** - Inventory all tenant data, integrations, and customizations. - Assess platform dependencies and legacy constraints. - Identify migration tooling"
+  },
+  "With agents + tools": {
+    "name": "With agents + tools",
+    "payload": {
+      "model": "gpt-4.1",
+      "instructions": "You are a concise assistant.\n\n# AGENTS.md\n\nYou are an autonomous coding agent working in a CLI environment.\n- Start by scanning the repo and identifying the relevant files.\n- Make minimal, reviewable edits; avoid sweeping refactors.\n- Use fast search tools first, then open files.\n- Do not run destructive commands unless explicitly requested.\n- When you change code, summarize what changed and why.\n- Suggest next steps (tests/commands) when appropriate.\n- Keep responses concise and structured.\n",
+      "input": "# Task prompt (complex)\n\nYou are the lead engineer preparing a migration and launch plan for a multi-tenant SaaS. Write a structured response with:\n- A 3-phase plan (discovery, migration, stabilization) with owners and timelines.\n- A risk register with impact/likelihood, mitigation, and rollback triggers.\n- A QA strategy including load testing, data validation, and monitoring SLOs.\n- A communication plan for internal teams and customers.\n- Success metrics and a go/no-go checklist.\nKeep it concise but specific.\n",
+      "max_output_tokens": 512,
+      "context_window": 128000,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_repo",
+            "description": "Search the repository for a keyword.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "open_file",
+            "description": "Open a file by path and return its contents.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "run_tests",
+            "description": "Run project tests.",
+            "parameters": {
+              "type": "object",
+              "properties": {}
+            }
+          }
+        }
+      ]
+    },
+    "context_report": {
+      "model": "gpt-4.1",
+      "context_window": 128000,
+      "prompt_tokens": 325,
+      "reserved_tokens": 512,
+      "total_tokens": 837,
+      "remaining_tokens": 127163,
+      "usage_percent": 0.65,
+      "sections": {
+        "system": 100,
+        "tools": 116,
+        "input": 109
+      }
+    },
+    "response_time_ms": 13860.4,
+    "usage": {
+      "input_tokens": 287,
+      "output_tokens": 512,
+      "total_tokens": 799
+    },
+    "output_preview": "Certainly! Here\u2019s a structured migration and launch plan for a multi-tenant SaaS:  ---  ## 1. Migration Plan  ### Phase 1: Discovery - **Objectives:** Audit current environments, inventory data & services, understand tenant customizations, "
+  }
+}
